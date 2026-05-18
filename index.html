@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Par ou Ímpar</title>
+<title>Even or Odd</title>
 
 <style>
 
@@ -64,9 +64,9 @@ input,button{
 
 <body>
 
-<h1>Verificador de Número</h1>
+<h1>Number Verifier</h1>
 
-<label>Digite um Número</label>
+<label>Enter a number</label>
 <br>
 
 <input type="number" id="numero">
@@ -177,7 +177,7 @@ function verificar(){
     if(numero == 67){
 
         resultado.innerHTML =
-            "O número é ÍMPAR e.........67!!!!!!!";
+            "The number is odd and........67!!!!";
 
         mostrarVideo("67.mp4");
 
@@ -185,7 +185,7 @@ function verificar(){
     }else if(numero == 42){
 
         resultado.innerHTML =
-            "O número é PAR e..........42 resenhaa!!!!!!!";
+            "The number is EVEN and..........42 RESENHA!!!!!!!";
 
         mostrarVideo("42.mp4");
     }
@@ -194,12 +194,12 @@ function verificar(){
     if(numero % 2 == 0){
 
         resultado.innerHTML +=
-            "<br>O número é PAR.";
+            "<br>The number is Even.";
 
     }else{
 
         resultado.innerHTML +=
-            "<br>O número é ÍMPAR.";
+            "<br>The number is Odd.";
     }
 }
 
