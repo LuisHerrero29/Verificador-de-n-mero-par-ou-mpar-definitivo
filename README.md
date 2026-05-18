@@ -1,0 +1,1 @@
+# Verificador-de-n-mero-par-ou-mpar-definitivo
