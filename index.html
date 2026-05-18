@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Par ou Ímpar</title>
+
+<style>
+
+body{
+    text-align:center;
+    font-family:Arial;
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+input,button{
+    padding:10px;
+    font-size:18px;
+    margin-top:10px;
+}
+
+/* VIDEO */
+#videoFundo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    z-index:-2;
+    display:none;
+    overflow:hidden;
+}
+
+#videoFundo video{
+    width:100vw;
+    height:100vh;
+    object-fit:cover;
+    transform:scale(1.4);
+}
+
+/* FLASH */
+#flashBg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    background-size:cover;
+    background-position:center;
+    z-index:-1;
+    opacity:0;
+    transition:0.1s;
+}
+
+/* RESULTADO */
+#resultado{
+    transition:0.3s;
+    opacity:1;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Verificador de Número</h1>
+
+<label>Digite um Número</label>
+<br>
+
+<input type="number" id="numero">
+
+<br>
+
+<button onclick="verificar()">Verificar</button>
+
+<p id="resultado"></p>
+
+<div id="videoFundo"></div>
+<div id="flashBg"></div>
+
+<script>
+
+let intervaloFlash;
+
+// IMAGENS
+const imagens6 = [
+    "https://i.redd.it/uzsg4bc3e2mg1.png",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWe9B0lgmjycC23uh-Sll5Z8OjivfmVc_sdQ&s",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgwhMoxb47CMcLs80vZE7UORtiAvsT-X7_kw&s"
+];
+
+const imagens7 = [
+    "https://i.redd.it/uzsg4bc3e2mg1.png",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWe9B0lgmjycC23uh-Sll5Z8OjivfmVc_sdQ&s",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgwhMoxb47CMcLs80vZE7UORtiAvsT-X7_kw&s"
+];
+
+const imagens4 = [
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWe9B0lgmjycC23uh-Sll5Z8OjivfmVc_sdQ&s",
+    "https://i.redd.it/uzsg4bc3e2mg1.png",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO5Cj28RQQBcGKEXjcWSUhHQbM80a5TiGYig&s"
+];
+
+const imagens2 = [
+    "https://i.redd.it/uzsg4bc3e2mg1.png",
+    "https://preview.redd.it/the-original-red-angry-bird-listening-meme-before-it-was-v0-xdc53uc284dg1.jpeg?width=320&format=pjpg&auto=webp&s=fbb6f85891539a7fe34a5c9533c035e0b299acbc",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWe9B0lgmjycC23uh-Sll5Z8OjivfmVc_sdQ&s"
+];
+
+// FLASH
+function iniciarFlash(lista){
+
+    clearInterval(intervaloFlash);
+
+    const flash = document.getElementById("flashBg");
+
+    intervaloFlash = setInterval(()=>{
+
+        let img = lista[Math.floor(Math.random()*lista.length)];
+
+        flash.style.backgroundImage = `url(${img})`;
+        flash.style.opacity = "1";
+
+        setTimeout(()=>{
+            flash.style.opacity = "0";
+        },100);
+
+    },200);
+}
+
+function pararFlash(){
+
+    clearInterval(intervaloFlash);
+
+    document.getElementById("flashBg").style.opacity = "0";
+}
+
+// VIDEO
+function mostrarVideo(src){
+
+    const video = document.getElementById("videoFundo");
+
+    video.style.display = "block";
+
+    video.innerHTML = `
+        <video autoplay muted loop playsinline>
+            <source src="${src}" type="video/mp4">
+        </video>
+    `;
+}
+
+function removerVideo(){
+
+    const video = document.getElementById("videoFundo");
+
+    video.style.display = "none";
+    video.innerHTML = "";
+}
+
+// VERIFICAR
+function verificar(){
+
+    let numero = document.getElementById("numero").value;
+
+    const resultado = document.getElementById("resultado");
+
+    resultado.style.opacity = "1";
+
+    removerVideo();
+    pararFlash();
+
+    resultado.innerHTML = "";
+
+    // 67
+    if(numero == 67){
+
+        resultado.innerHTML =
+            "O número é ÍMPAR e.........67!!!!!!!";
+
+        mostrarVideo("67.mp4");
+
+    // 42
+    }else if(numero == 42){
+
+        resultado.innerHTML =
+            "O número é PAR e..........42 resenhaa!!!!!!!";
+
+        mostrarVideo("42.mp4");
+    }
+
+    // PAR OU IMPAR
+    if(numero % 2 == 0){
+
+        resultado.innerHTML +=
+            "<br>O número é PAR.";
+
+    }else{
+
+        resultado.innerHTML +=
+            "<br>O número é ÍMPAR.";
+    }
+}
+
+// AO DIGITAR
+document.getElementById("numero").addEventListener("input",function(){
+
+    let numero = this.value;
+
+    const resultado = document.getElementById("resultado");
+
+    // RESPOSTA VAI SUMINDO
+    resultado.style.opacity = "0";
+
+    removerVideo();
+    pararFlash();
+
+    // FLASH AUTOMATICO
+    if(numero == 6){
+
+        iniciarFlash(imagens6);
+
+    }else if(numero == 7){
+
+        iniciarFlash(imagens7);
+
+    }else if(numero == 4){
+
+        iniciarFlash(imagens4);
+
+    }else if(numero == 2){
+
+        iniciarFlash(imagens2);
+    }
+
+    // SE APAGAR NUMERO
+    if(numero == ""){
+
+        pararFlash();
+        removerVideo();
+
+        resultado.innerHTML = "";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
